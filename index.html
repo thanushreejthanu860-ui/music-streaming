@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundWave — Music Streaming</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">🎵</span>
+      <span class="logo-text">SoundWave</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="home">
+        <span class="nav-icon">🏠</span><span>Home</span>
+      </a>
+      <a href="#" class="nav-item" data-section="library">
+        <span class="nav-icon">🎵</span><span>Library</span>
+      </a>
+      <a href="#" class="nav-item" data-section="favorites">
+        <span class="nav-icon">❤️</span><span>Favorites</span>
+      </a>
+      <a href="#" class="nav-item" data-section="recent">
+        <span class="nav-icon">🕐</span><span>Recently Played</span>
+      </a>
+      <a href="#" class="nav-item" data-section="playlists">
+        <span class="nav-icon">📋</span><span>Playlists</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-account">
+      <div id="sidebarUserInfo" class="sidebar-user hidden">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <span id="sidebarUsername"></span>
+      </div>
+      <button id="btnSidebarAuth" class="btn-auth">Sign In</button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-wrapper">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="btn-menu" id="btnMenu">☰</button>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="Search songs, artists, albums…" />
+      </div>
+      <div class="topbar-right">
+        <div id="topbarUser" class="topbar-user hidden">
+          <span id="topbarUsername"></span>
+          <button id="btnLogout" class="btn-sm danger">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content area -->
+    <main class="content" id="mainContent">
+
+      <!-- ===== HOME ===== -->
+      <section id="sectionHome" class="section active">
+        <h1 class="section-title">Good <span id="greeting"></span> 👋</h1>
+
+        <!-- Genre / Mood Folders -->
+        <div class="folders-row" id="foldersRow">
+          <div class="folder-chip active" data-genre="all">🎵 All</div>
+          <div class="folder-chip" data-genre="Pop">🎤 Pop</div>
+          <div class="folder-chip" data-genre="Electronic">🎛️ Electronic</div>
+          <div class="folder-chip" data-genre="Indie">🌿 Indie</div>
+          <div class="folder-chip" data-genre="Synthwave">🌆 Synthwave</div>
+          <div class="folder-chip" data-genre="Folk">🪕 Folk</div>
+          <div class="folder-chip" data-genre="Dream">🌙 Dream Pop</div>
+          <div class="folder-chip" data-genre="Chill">☁️ Chill</div>
+          <div class="folder-chip" data-genre="Workout">🏋️ Workout</div>
+        </div>
+
+        <!-- Genre Folder Cards -->
+        <div class="genre-grid">
+          <div class="genre-card" style="--gc:#6c3483" data-genre="Pop">
+            <div class="genre-card-icon">🎤</div>
+            <div class="genre-card-name">Pop</div>
+            <div class="genre-card-sub">Top hits &amp; chart bangers</div>
+          </div>
+          <div class="genre-card" style="--gc:#1a5276" data-genre="Electronic">
+            <div class="genre-card-icon">🎛️</div>
+            <div class="genre-card-name">Electronic</div>
+            <div class="genre-card-sub">Beats &amp; synths</div>
+          </div>
+          <div class="genre-card" style="--gc:#1e8449" data-genre="Indie">
+            <div class="genre-card-icon">🌿</div>
+            <div class="genre-card-name">Indie</div>
+            <div class="genre-card-sub">Alternative &amp; indie pop</div>
+          </div>
+          <div class="genre-card" style="--gc:#784212" data-genre="Synthwave">
+            <div class="genre-card-icon">🌆</div>
+            <div class="genre-card-name">Synthwave</div>
+            <div class="genre-card-sub">Retro neon vibes</div>
+          </div>
+          <div class="genre-card" style="--gc:#6e2f1a" data-genre="Folk">
+            <div class="genre-card-icon">🪕</div>
+            <div class="genre-card-name">Folk</div>
+            <div class="genre-card-sub">Acoustic &amp; roots</div>
+          </div>
+          <div class="genre-card" style="--gc:#1a3a5c" data-genre="Dream">
+            <div class="genre-card-icon">🌙</div>
+            <div class="genre-card-name">Dream Pop</div>
+            <div class="genre-card-sub">Dreamy &amp; atmospheric</div>
+          </div>
+          <div class="genre-card" style="--gc:#117a65" data-genre="Chill">
+            <div class="genre-card-icon">☁️</div>
+            <div class="genre-card-name">Chill</div>
+            <div class="genre-card-sub">Relax &amp; unwind</div>
+          </div>
+          <div class="genre-card" style="--gc:#922b21" data-genre="Workout">
+            <div class="genre-card-icon">🏋️</div>
+            <div class="genre-card-name">Workout</div>
+            <div class="genre-card-sub">High energy &amp; pump up</div>
+          </div>
+        </div>
+
+        <h2 class="sub-title" id="homeSongsLabel">All Songs</h2>
+        <div class="featured-grid" id="featuredGrid"></div>
+
+        <div class="song-grid" id="homeSongGrid"></div>
+      </section>
+
+      <!-- ===== LIBRARY ===== -->
+      <section id="sectionLibrary" class="section">
+        <div class="section-header">
+          <h1 class="section-title">Library</h1>
+          <div id="uploadToggleWrap">
+            <button id="btnToggleUpload" class="btn-primary hidden">+ Add by URL</button>
+          </div>
+        </div>
+
+        <!-- Add by URL panel -->
+        <div id="urlPanel" class="url-panel hidden">
+          <h3>Add Song by URL</h3>
+          <div class="url-form">
+            <input id="urlTitle"  type="text" placeholder="Song title *" />
+            <input id="urlArtist" type="text" placeholder="Artist name *" />
+            <input id="urlAlbum"  type="text" placeholder="Album name" />
+            <input id="urlCover"  type="text" placeholder="Cover image URL" />
+            <input id="urlLink"   type="text" placeholder="Direct .mp3 URL *" />
+            <button id="btnAddByUrl" class="btn-primary">Add to Library</button>
+          </div>
+        </div>
+
+        <div class="song-list" id="librarySongList"></div>
+      </section>
+
+      <!-- ===== FAVORITES ===== -->
+      <section id="sectionFavorites" class="section">
+        <h1 class="section-title">❤️ Favorites</h1>
+        <div class="song-list" id="favoritesList"></div>
+      </section>
+
+      <!-- ===== RECENTLY PLAYED ===== -->
+      <section id="sectionRecent" class="section">
+        <h1 class="section-title">🕐 Recently Played</h1>
+        <div class="song-list" id="recentList"></div>
+      </section>
+
+      <!-- ===== PLAYLISTS ===== -->
+      <section id="sectionPlaylists" class="section">
+        <div class="section-header">
+          <h1 class="section-title">📋 Playlists</h1>
+          <div id="createPlaylistWrap" class="hidden">
+            <input id="newPlaylistName" type="text" placeholder="Playlist name" />
+            <button id="btnCreatePlaylist" class="btn-primary">Create</button>
+          </div>
+        </div>
+
+        <!-- Playlist list view -->
+        <div id="playlistListView">
+          <div class="playlist-grid" id="playlistGrid"></div>
+        </div>
+
+        <!-- Playlist detail view -->
+        <div id="playlistDetailView" class="hidden">
+          <div class="detail-header">
+            <button id="btnBackPlaylists" class="btn-back">← Back</button>
+            <h2 id="playlistDetailTitle"></h2>
+            <button id="btnDeletePlaylist" class="btn-sm danger">Delete</button>
+          </div>
+          <div class="song-list" id="playlistDetailSongs"></div>
+        </div>
+      </section>
+
+      <!-- ===== ACCOUNT ===== -->
+      <section id="sectionAccount" class="section">
+        <h1 class="section-title">Account</h1>
+        <div class="auth-grid">
+          <div class="auth-card">
+            <h3>Login</h3>
+            <input id="loginUsername" type="text" placeholder="Username" />
+            <input id="loginPassword" type="password" placeholder="Password" />
+            <button id="btnLogin" class="btn-primary">Login</button>
+          </div>
+          <div class="auth-card">
+            <h3>Register</h3>
+            <input id="regUsername" type="text" placeholder="Username" />
+            <input id="regEmail"    type="email" placeholder="Email" />
+            <input id="regPassword" type="password" placeholder="Password" />
+            <button id="btnRegister" class="btn-primary">Create Account</button>
+          </div>
+        </div>
+        <div id="accountLoggedIn" class="account-logged hidden">
+          <div class="account-avatar" id="accountAvatar"></div>
+          <p>Logged in as <strong id="accountUsername"></strong></p>
+          <button id="btnLogout2" class="btn-sm danger">Logout</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== MUSIC PLAYER ===== -->
+  <footer class="player" id="player">
+    <div class="player-info">
+      <div class="player-cover" id="playerCover">🎵</div>
+      <div class="player-meta">
+        <div class="player-title" id="playerTitle">No track selected</div>
+        <div class="player-artist" id="playerArtist"></div>
+      </div>
+      <button class="btn-fav-player" id="btnFavPlayer" title="Add to favorites">♡</button>
+    </div>
+
+    <div class="player-controls">
+      <button class="ctrl-btn" id="btnPrev" title="Previous">⏮</button>
+      <button class="ctrl-btn play-btn" id="btnPlay" title="Play/Pause">▶</button>
+      <button class="ctrl-btn" id="btnNext" title="Next">⏭</button>
+    </div>
+
+    <div class="player-progress">
+      <span class="time" id="currentTime">0:00</span>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-thumb" id="progressThumb"></div>
+      </div>
+      <span class="time" id="totalTime">0:00</span>
+    </div>
+
+    <div class="player-volume">
+      <span class="vol-icon" id="volIcon">🔊</span>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.8" />
+    </div>
+
+    <audio id="audioEl" preload="metadata"></audio>
+  </footer>
+
+  <!-- ===== AUTH MODAL ===== -->
+  <div class="auth-modal-overlay" id="authModalOverlay">
+    <div class="auth-modal">
+      <div class="auth-modal-logo">
+        <span>🎵</span>
+        <h1>SoundWave</h1>
+        <p>Your music, everywhere.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">Login</button>
+        <button class="auth-tab" id="tabRegister">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <div class="auth-form" id="authLoginForm">
+        <div class="auth-field">
+          <label>Username</label>
+          <input id="authLoginUsername" type="text" placeholder="Enter your username" />
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input id="authLoginPassword" type="password" placeholder="Enter your password" />
+        </div>
+        <div class="auth-error hidden" id="loginError"></div>
+        <button class="auth-submit" id="authBtnLogin">Login</button>
+        <p class="auth-switch">Don't have an account? <a href="#" id="switchToRegister">Register</a></p>
+      </div>
+
+      <!-- Register Form -->
+      <div class="auth-form hidden" id="authRegisterForm">
+        <div class="auth-field">
+          <label>Username</label>
+          <input id="authRegUsername" type="text" placeholder="Choose a username" />
+        </div>
+        <div class="auth-field">
+          <label>Email</label>
+          <input id="authRegEmail" type="email" placeholder="Enter your email" />
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input id="authRegPassword" type="password" placeholder="Create a password" />
+        </div>
+        <div class="auth-error hidden" id="registerError"></div>
+        <button class="auth-submit" id="authBtnRegister">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+      </div>
+
+      <p class="auth-guest">or <a href="#" id="continueAsGuest">continue as guest</a></p>
+    </div>
+  </div>
+
+  <!-- ===== ADD TO PLAYLIST MODAL ===== -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add to Playlist</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalPlaylistList"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
